@@ -8,7 +8,7 @@ Este repositório é privado e mantido por um único owner. Para reportar uma vu
 
 | Versão | Suporte |
 |---|---|
-| branch padrão (HEAD) | ✅ correções de segurança |
+| `main` (HEAD) | ✅ correções de segurança |
 | releases antigas | ❌ |
 
 ## Escopo de interesse

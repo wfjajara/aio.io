@@ -12,9 +12,23 @@ Criado pelo ciclo diario `repo-maintainer` em 2026-12-12 (correcao documental se
 
 ## Pendente
 
-- [ ] **ALTA** Decidir default branch (`main` vs `master`) e destino da branch perdedora (CEO).
-- [ ] **MEDIA** Onda de estruturacao P0/P1/P2 conforme `repo-structure-standard.md` (CEO agenda; nao forcado neste ciclo).
+- [x] **ALTA** Default branch: resolvida em 2026-12-12 — o default no GitHub **ja era `main`** (premissa da inspecao diaria estava stale: so o symref local `origin/HEAD` apontava p/ `master`; refresh via `fetch --prune` + `set-head`). Branch `master` (ancestral, `51de872f157179fe0541b2c7948764fc8cb1dd58`) aposentada com tag `archive/master-2026-12-12` preservando o SHA.
+- [x] **MEDIA** Onda de estruturacao P0/P1 adaptada (CEO autorizou 2026-12-12): placeholder declarado + docs index/operations/architecture, CHANGELOG, LICENSE, .editorconfig/.nvmrc/.gitattributes, `scripts/verify.mjs`. Ver corrigendum/revisao abaixo.
 - [ ] **BAIXA** Triar branches Dependabot remotas antigas (sem delecao automatica).
+
+## Corrigendum 2026-12-12 (revisao multi-lente — nao reescreve a inspecao acima)
+
+- HEAD real a leitura: `eae5bb4` (o proprio commit do backlog), nao `027dacc`; `main...master` = `2/0`, nao `1/0`.
+- Default no GitHub ja era `main` (API + `ls-remote --symref`); o item ALTA original superestimava o problema. Remanescente real (aposentar `master`) executado com tag de archive.
+- Branches Dependabot remotas: exatamente 10 do health-dashboard vendorizado (+5 manifests do topo em 2026-12-12 = 15 PRs abertos), nao "dezenas" genericas.
+
+## Revisao multi-lente 2026-12-12 (raio-x)
+
+- Inventario/auditoria/revisao em `docs/reports/REVIEW-2026-12-12-INVENTORY-AUDIT.md`; plano (Opcoes A/B/C) em `docs/architecture/ARCHITECTURE.md`.
+- **Discovery principal:** zero codigo proprio; repo placeholder do espólio com runtime vendored completo. Decisao adotada: **Opcao A** (placeholder declarado, congelar vendored) com gatilho de sunset p/ Opcao C na proxima revisao do espólio (o doc do espólio em `aio-framework` propoe arquivar — ADRs Proposed, decisao aberta do CEO).
+- Corrigido: symref local refresh, `master` aposentada c/ tag, dirs vazios `src/`/`test/` removidos (locais, nao rastreados), `.gitignore` de credenciais/Python, `.env.example` anotado como vendor (18 chaves classificadas em env-baseline; 4 sem uso algum), gate estrutural `npm run verify` + `ci.yml`, Node 24 (tooling), `dependabot.yml` agrupado, `.gitattributes`/`.editorconfig`, `core-config.yaml` Windows, README honesto (placeholder, layout, nao-produto health-dashboard), CONTRIBUTING com gate real, SECURITY nomeando `main`.
+- **Dependabot (externa):** 15 PRs sobrepostos (majors tar/glob no runtime vendored); audit fix nao-breaking do health-dashboard em commit proprio. Triagem explicita pendente.
+- **Decisoes CEO:** destino do repo na revisao do espólio (Opcao A x C; ADR do doc externo); plano p/ protection/secret-scanning; LICENSE definitiva; poda do `.env.example` vs manter anotado.
 
 ## Baseline
 
