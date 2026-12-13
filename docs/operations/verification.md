@@ -32,3 +32,4 @@ node scripts/verify.mjs     # equivalente direto
   tooling: Node 24 (`.nvmrc`).
 - Apos a onda: `master` aposentada (tag `archive/master-2026-12-12` =
   `51de872f157179fe0541b2c7948764fc8cb1dd58`); default remoto ja era `main`.
+- 2026-12-13 (organizacao repo-a-repo): verify required completo (incl. `.gitattributes`/`.gitignore`/`CODEOWNERS`), `engines.node` alinhado ao pin 24 do `.nvmrc`, CI sem filtro `paths:`; `node scripts/verify.mjs` ALL OK local (HEAD base `277c20a`).
