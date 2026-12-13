@@ -30,6 +30,16 @@ Criado pelo ciclo diario `repo-maintainer` em 2026-12-12 (correcao documental se
 - **Dependabot (externa):** 15 PRs sobrepostos (majors tar/glob no runtime vendored); audit fix nao-breaking do health-dashboard em commit proprio. Triagem explicita pendente.
 - **Decisoes CEO:** destino do repo na revisao do espólio (Opcao A x C; ADR do doc externo); plano p/ protection/secret-scanning; LICENSE definitiva; poda do `.env.example` vs manter anotado.
 
-## Baseline
+## Estado atual
 
-- 2026-12-12: inspecao somente-leitura + este backlog. Nenhum teste/verify disponivel no repo (finding MEDIA acima); nenhuma logica de produto alterada.
+- 2026-12-13: gate estrutural `scripts/verify.mjs` existe e esta verde local (ver secao Pendente). A linha "nenhum teste/verify disponivel" abaixo e historica (2026-12-12), nao o estado corrente.
+
+## Baseline (historica, 2026-12-12)
+
+- 2026-12-12: inspecao somente-leitura + este backlog. Nenhum teste/verify disponivel no repo (finding MEDIA acima); nenhuma logica de produto alterada. (Superado pela onda de estruturacao do mesmo dia — ver Estado atual.)
+
+## Registro 2026-12-13 (onda estate - manutencao)
+
+- [x] **Secret scanning + push protection + Dependabot security updates habilitados** no GitHub (security_and_analysis = enabled nos tres) e Dependabot alerts ativados - ver padrao em aio-setup-playbook/aiox/repo-structure-standard.md (secao seguranca de repositorio).
+- [x] **PRs draft obsoletos de 2026-11-27 fechados como superseded** quando aplicavel (conteudo ja incorporado em main); nenhum merge forcado.
+- [x] **Correcoes seguras desta onda** aplicadas e verificadas localmente (verify ALL OK onde existe).
