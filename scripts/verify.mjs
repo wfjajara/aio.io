@@ -36,6 +36,7 @@ const required = [
   "docs/operations/env-baseline.md",
   "docs/operations/aiox-runtime.md",
   "docs/architecture/ARCHITECTURE.md",
+  "docs/reports/README.md",
   ".gitattributes",
   ".gitignore",
   ".github/CODEOWNERS",
@@ -61,6 +62,7 @@ const livingDocs = [
   "docs/operations/env-baseline.md",
   "docs/operations/aiox-runtime.md",
   "docs/architecture/ARCHITECTURE.md",
+  "docs/reports/README.md",
 ];
 const decoder = new TextDecoder("utf-8", { fatal: true });
 for (const rel of livingDocs) {
@@ -76,7 +78,26 @@ for (const rel of livingDocs) {
   if (text !== null) ok(`no lost-accent mojibake in ${rel}`, !/[A-Za-z]\?[a-z]/.test(text));
 }
 
-// 4) .env must exist only as an untracked local file, never in git
+// 4) relative links in docs/README.md must resolve (dead-link guard: the
+//    index must never link a file removed from the public tree)
+const docsIndexPath = path.join(root, "docs/README.md");
+if (fs.existsSync(docsIndexPath)) {
+  const docsIndex = fs.readFileSync(docsIndexPath, "utf8");
+  const linkRe = /\]\(([^)\s]+)\)/g;
+  let m;
+  while ((m = linkRe.exec(docsIndex)) !== null) {
+    const target = m[1];
+    if (/^(https?:|mailto:|#)/i.test(target)) continue;
+    const rel = target.split("#")[0];
+    if (!rel) continue;
+    ok(
+      `docs/README.md link resolves: ${target}`,
+      fs.existsSync(path.join(root, "docs", rel))
+    );
+  }
+}
+
+// 5) .env must exist only as an untracked local file, never in git
 const trackedEnv = run("git", ["ls-files", "--", ".env"], { cwd: root });
 ok(".env not tracked by git", trackedEnv.status === 0 && trackedEnv.stdout.trim() === "");
 
