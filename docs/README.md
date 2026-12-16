@@ -16,7 +16,9 @@
   e decisao aberta do CEO na revisao do espólio.
 
 ## Reports (historicos, ponto-no-tempo)
-- [Review 2026-12-12 — inventario/auditoria/revisao](reports/REVIEW-2026-12-12-INVENTORY-AUDIT.md)
+- Review 2026-12-12 — inventario/auditoria/revisao: relatorio removido da
+  arvore publica por seguranca (2026-12-13); conteudo so no historico git.
+  Ver [excecao declarada](reports/README.md).
 
 ## Fora de docs/
 - [SECURITY (reporte de vulnerabilidade)](../SECURITY.md) — politica de reporte;

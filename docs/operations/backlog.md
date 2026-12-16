@@ -24,7 +24,7 @@ Criado pelo ciclo diario `repo-maintainer` em 2026-12-12 (correcao documental se
 
 ## Revisao multi-lente 2026-12-12 (raio-x)
 
-- Inventario/auditoria/revisao em `docs/reports/REVIEW-2026-12-12-INVENTORY-AUDIT.md`; plano (Opcoes A/B/C) em `docs/architecture/ARCHITECTURE.md`.
+- Inventario/auditoria/revisao em `docs/reports/REVIEW-2026-12-12-INVENTORY-AUDIT.md`; plano (Opcoes A/B/C) em `docs/architecture/ARCHITECTURE.md`. (Anotacao 2026-12-14: o relatorio foi removido da arvore publica por seguranca em 2026-12-13 — commits `437171d`/`e68438c`; nao restaurado; ver excecao declarada em `docs/reports/README.md`.)
 - **Discovery principal:** zero codigo proprio; repo placeholder do espólio com runtime vendored completo. Decisao adotada: **Opcao A** (placeholder declarado, congelar vendored) com gatilho de sunset p/ Opcao C na proxima revisao do espólio (o doc do espólio em `aio-framework` propoe arquivar — ADRs Proposed, decisao aberta do CEO).
 - Corrigido: symref local refresh, `master` aposentada c/ tag, dirs vazios `src/`/`test/` removidos (locais, nao rastreados), `.gitignore` de credenciais/Python, `.env.example` anotado como vendor (18 chaves classificadas em env-baseline; 4 sem uso algum), gate estrutural `npm run verify` + `ci.yml`, Node 24 (tooling), `dependabot.yml` agrupado, `.gitattributes`/`.editorconfig`, `core-config.yaml` Windows, README honesto (placeholder, layout, nao-produto health-dashboard), CONTRIBUTING com gate real, SECURITY nomeando `main`.
 - **Dependabot (externa):** 15 PRs sobrepostos (majors tar/glob no runtime vendored); audit fix nao-breaking do health-dashboard em commit proprio. Triagem explicita pendente.
@@ -33,6 +33,7 @@ Criado pelo ciclo diario `repo-maintainer` em 2026-12-12 (correcao documental se
 ## Estado atual
 
 - 2026-12-13: gate estrutural `scripts/verify.mjs` existe e esta verde local (ver secao Pendente). A linha "nenhum teste/verify disponivel" abaixo e historica (2026-12-12), nao o estado corrente.
+- 2026-12-14: correcao documental segura em branch `docs/reports-exception-2026-12-14` (excecao declarada em `docs/reports/README.md` + refs anotadas + gate endurecido); merge aguarda aprovacao explicita do CEO — nao declarar merged sem evidencia.
 
 ## Baseline (historica, 2026-12-12)
 
@@ -43,3 +44,9 @@ Criado pelo ciclo diario `repo-maintainer` em 2026-12-12 (correcao documental se
 - [x] **Secret scanning + push protection + Dependabot security updates habilitados** no GitHub (security_and_analysis = enabled nos tres) e Dependabot alerts ativados - ver padrao em aio-setup-playbook/aiox/repo-structure-standard.md (secao seguranca de repositorio).
 - [x] **PRs draft obsoletos de 2026-11-27 fechados como superseded** quando aplicavel (conteudo ja incorporado em main); nenhum merge forcado.
 - [x] **Correcoes seguras desta onda** aplicadas e verificadas localmente (verify ALL OK onde existe).
+
+## Registro 2026-12-14 (repo-maintainer — ciclo diario)
+
+- [x] **MEDIA corrigida em branch (link morto pos-remocao de seguranca):** `docs/README.md` linkava `reports/REVIEW-2026-12-12-INVENTORY-AUDIT.md`, removido da arvore publica por seguranca (`437171d`/`e68438c`, 2026-12-13) sem excecao declarada nem anotacao das refs. Criada a excecao declarada `docs/reports/README.md` (sem restaurar o conteudo), refs em `docs/README.md` e neste backlog anotadas preservando a alegacao historica, entrada correspondente em `CHANGELOG.md`.
+- [x] **Gate endurecido na classe corrigida:** `scripts/verify.mjs` agora exige `docs/reports/README.md`, decodifica o arquivo como doc viva e falha em link relativo morto em `docs/README.md` (baseline 2026-12-14 era `ALL OK` cega a essa classe; plantas negativas registradas no relatorio diario do playbook).
+- [ ] **Pendente (externo):** merge do PR desta branch exige aprovacao explicita do CEO (padrao estate). Mesmo padrao de link morto/excecao ausente observado em `ai-business-studio` e `autonomous-genesis-network` (neste ultimo ja ha sessao paralela em worktree) — replicacao um repo por vez, nao automatica.

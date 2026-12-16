@@ -17,6 +17,14 @@ git history headlines only (no invented backfill).
   tooling `package.json`, `.github/workflows/ci.yml`, `.github/dependabot.yml`.
 
 ### Fixed
+- Dead report links after the 2026-12-13 security removal of
+  `REVIEW-2026-12-12-INVENTORY-AUDIT.md` (commits `437171d`/`e68438c`):
+  declared exception created at `docs/reports/README.md` without restoring
+  the removed content; refs in `docs/README.md` and
+  `docs/operations/backlog.md` annotated; the "formal 2026-12-12 report"
+  entry under Added above is the historical record of that removed file.
+  `scripts/verify.mjs` now requires the exception file and fails on dead
+  relative links in `docs/README.md` (repo-maintainer cycle 2026-12-14).
 - Default-branch confusion resolved with evidence: GitHub default was
   already `main`; local `origin/HEAD` symref refreshed; legacy `master`
   (ancestor, `51de872f157179fe0541b2c7948764fc8cb1dd58`) retired behind tag
